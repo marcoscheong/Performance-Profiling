@@ -136,30 +136,26 @@ def merge(left, right):
     return result
 
 #array = [...]
+import random
 
 def quicksort(arr):
-    # Handle the base case.
-    if len(arr) <= 1:
-        return arr
+  """
+  Sorts a list using Quicksort with a randomized pivot to avoid worst-case performance.
+  """
+  if len(arr) <= 1:
+    return arr
+  else:
+    # Choose a random element as the pivot. This is the key change.
+    pivot = random.choice(arr)
     
-    # Select a pivot.
-    pivot = arr.pop() #pop() without any argument removes last element
-
-    # Split remaining elements into less-than-equal and greater-than subarrays by comparing them with the pivot.
-    gt_lst = []
-    lte_lst = []
-    for elem in arr:
-        if elem < pivot:
-            lte_lst.append(elem)
-        else:
-            gt_lst.append(elem)
+    # Partition the list into three parts
+    items_less = [x for x in arr if x < pivot]
+    pivots = [x for x in arr if x == pivot]
+    items_greater = [x for x in arr if x > pivot]
     
-    # Recursively sort the subarrays
-    left = quicksort(lte_lst)
-    right = quicksort(gt_lst)
+    # Recursively sort the sub-lists and combine them.
+    return quicksort(items_less) + pivots + quicksort(items_greater)
 
-    # Concatenate the less-than subarray, pivot, and greater-than-or-equal subarrays.
-    return left + [pivot] + right
 
 
 # Note that the function should be passed to `timeit.timeit` without '()'
@@ -171,6 +167,6 @@ print("Time taken (s):", timeit.timeit(lambda: binary_search(arr), number=100))
 print("Time taken (s):", timeit.timeit(lambda: bubble_sort(arr), number=100))
 print("Time taken (s):", timeit.timeit(lambda: insertion_sort(arr), number=100))
 print("Time taken (s):", timeit.timeit(lambda: merge_sort(arr), number=1000))
-# print("Time taken (s):", timeit.timeit(lambda: quicksort(arr), number=1))
+print("Time taken (s):", timeit.timeit(lambda: quicksort(arr), number=1000))
 
 
